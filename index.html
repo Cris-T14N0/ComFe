@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Com Fé - Comida Caseira</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            color: #2d4a3e;
+            background: #f5f3ed;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            padding: 0;
+        }
+
+        .navbar-brand img {
+            height: 90px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            color: #5a7a67 !important;
+            letter-spacing: 0.05rem;
+            position: relative;
+            margin: 0 1rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #3d5a4d;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #c9d4c7 0%, #e8e4d9 100%);
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            letter-spacing: 0.4rem;
+            color: #3d5a4d;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #5a7a67;
+            max-width: 700px;
+            line-height: 1.8;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #3d5a4d;
+            font-weight: 300;
+            letter-spacing: 0.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #5a7a67;
+            line-height: 1.8;
+            margin-bottom: 4rem;
+        }
+
+        /* Gallery */
+        #galeria {
+            background: #e8e4d9;
+        }
+
+        .gallery-item {
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Menu */
+        .menu-item {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-item h3 {
+            font-size: 1.8rem;
+            color: #3d5a4d;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item p {
+            color: #5a7a67;
+            line-height: 1.8;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: #c9d4c7;
+            position: absolute;
+            top: 0;
+            left: 1rem;
+        }
+
+        .testimonial-text {
+            padding-top: 2rem;
+            line-height: 1.8;
+            color: #5a7a67;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-source {
+            font-style: italic;
+            color: #3d5a4d;
+        }
+
+        /* Chef */
+        .chef-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .chef-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .chef-info h3 {
+            color: #5a7a67;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chef-info h2 {
+            font-size: 2.5rem;
+            color: #3d5a4d;
+            font-weight: 300;
+        }
+
+        /* Contact */
+        #contacto {
+            background: linear-gradient(135deg, #3d5a4d 0%, #2d4a3e 100%);
+            color: #f5f3ed;
+        }
+
+        #contacto .section-title {
+            color: #f5f3ed;
+        }
+
+        .contact-item h4 {
+            color: #c9d4c7;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            font-size: 0.85rem;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+        }
+
+        .contact-item a {
+            color: #f5f3ed;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: #c9d4c7;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            section {
+                padding: 4rem 0;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/img/logo.png" alt="Com Fé Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#chef">Chef</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>COM FÉ</h1>
+            <p class="mx-auto">Miminhos da minha casa para a sua! Amantes da comida tradicional portuguesa e um pouco do resto do mundo, com um toque original.</p>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre">
+        <div class="container text-center">
+            <h2 class="section-title">Comida Caseira</h2>
+            <p class="section-subtitle mx-auto" style="max-width: 800px;">Receitas originais preparadas com dedicação e paixão pela gastronomia tradicional portuguesa</p>
+            <p class="mx-auto" style="max-width: 800px; font-size: 1.1rem; line-height: 1.8; color: #5a7a67;">Cada prato é preparado com ingredientes frescos e de qualidade, seguindo receitas que combinam tradição com inovação. A nossa missão é levar até si o sabor autêntico da comida caseira portuguesa.</p>
+        </div>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria">
+        <div class="container text-center">
+            <h2 class="section-title">Galeria</h2>
+            <p class="section-subtitle">Uma seleção dos nossos pratos favoritos</p>
+            <div class="row g-3">
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" style="height: 350px;">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Prato">
+                    </div>
+                    <div class="gallery-item" style="height: 280px;">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Prato">
+                    </div>
+                    <div class="gallery-item" style="height: 310px;">
+                        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600" alt="Prato">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" style="height: 300px;">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" alt="Prato">
+                    </div>
+                    <div class="gallery-item" style="height: 380px;">
+                        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=600" alt="Prato">
+                    </div>
+                    <div class="gallery-item" style="height: 290px;">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Prato">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item" style="height: 320px;">
+                        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600" alt="Prato">
+                    </div>
+                    <div class="gallery-item" style="height: 340px;">
+                        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600" alt="Prato">
+                    </div>
+                    <div class="gallery-item" style="height: 360px;">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600" alt="Prato">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+        <div class="container text-center">
+            <h2 class="section-title">Nosso Menu de Entregas</h2>
+            <p class="section-subtitle">Descubra sabores autênticos preparados com carinho</p>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600" alt="Petiscos">
+                        <h3>Petiscos</h3>
+                        <p>Aproveite uma refeição saborosa perfeita para qualquer noite</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=600" alt="Almoço">
+                        <h3>Almoço</h3>
+                        <p>Apimente o seu dia com nossas receitas de dar água na boca</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600" alt="Jantar">
+                        <h3>Jantar</h3>
+                        <p>Comece seu dia com nossas refeições matinais</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" style="background: #e8e4d9;">
+        <div class="container text-center">
+            <h2 class="section-title">O Que Dizem Sobre Nós</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Depoimentos são citações curtas das pessoas que curtem sua marca. É uma ótima forma de convencer os clientes a experimentar seus serviços.</p>
+                        <p class="testimonial-source">— Blog da Boa Comida</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Depoimentos são frases curtas das pessoas que curtem sua marca. É uma ótima forma de convencer os clientes a experimentar seus serviços.</p>
+                        <p class="testimonial-source">— Revista Comida Mundial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef -->
+    <section id="chef">
+        <div class="container text-center">
+            <div class="chef-img">
+                <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=600" alt="João Ferreira">
+            </div>
+            <div class="chef-info">
+                <h3>João Ferreira</h3>
+                <h2>O Chefe</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h2 class="section-title mb-3">Faça a sua encomenda</h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: #c9d4c7;">Entre em contacto connosco para fazer a sua encomenda. Estamos disponíveis para responder a todas as suas questões e preparar as melhores refeições para si.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-box p-4" style="background: rgba(255,255,255,0.1); border-radius: 8px;">
+                        <div class="contact-item mb-4">
+                            <h4 class="mb-2">E-mail</h4>
+                            <p class="mb-0"><a href="mailto:jmftrabalho@hotmail.com">jmftrabalho@hotmail.com</a></p>
+                        </div>
+                        <div class="contact-item mb-4">
+                            <h4 class="mb-2">Telefone</h4>
+                            <p class="mb-0"><a href="tel:938067719">938 067 719</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h4 class="mb-2">Website</h4>
+                            <p class="mb-0"><a href="#">www.comfe.pt</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #2d4a3e; padding: 2rem 0; text-align: center;">
+        <div class="container">
+            <p style="margin: 0; color: #c9d4c7; font-size: 0.9rem;">© 2024 Com Fé - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
